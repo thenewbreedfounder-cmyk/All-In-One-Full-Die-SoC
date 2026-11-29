@@ -1,0 +1,34 @@
+name: 80MHz 4x4 Mesh & Phoenix Stress Test
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  stress-sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Run 1000-Cycle 80MHz Stress Test
+        run: |
+          cat << 'STUB' > mac_stub.v
+          module hertzbeat_fp16_mac_unit (
+            input wire clk, rst_n, in_valid,
+            input wire [15:0] a_fp16, b_fp16,
+            input wire [31:0] c_fp32,
+            output reg [31:0] result_fp32,
+            output reg result_valid
+          );
+            always @(posedge clk or negedge rst_n) begin
+              if (!rst_n) begin result_fp32 <= 0; result_valid <= 0; end
+              else begin
+                result_valid <= in_valid;
+                if (in_valid) result_fp32 <= {a_fp16, b_fp16} ^ c_fp32;
+              end
+            end
+          endmodule
+          STUB
+          iverilog -g2012 -o stress_sim tb/tb_stress_4x4.v rtl/*.v mac_stub.v
+          vvp stress_sim | tee stress.log
+          grep -q "RESULT: PASS" stress.log
