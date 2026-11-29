@@ -20,14 +20,6 @@ jobs:
             rtl/noc_router_node.v \
             rtl/phoenix_hbm_omni_4bit_slice.v \
             rtl/phoenix_512bit_supertower.v \
-            ~/hertzbeat_chip/rtl/hertzbeat_core/hertzbeat_fp16_mac_unit.v \
-            tb/tb_all_in_one_soc.v || \
-          iverilog -g2012 -DFUNCTIONAL -o sim_soc \
-            rtl/all_in_one_soc_top.v \
-            rtl/noc_route_xy.sv \
-            rtl/noc_router_node.v \
-            rtl/phoenix_hbm_omni_4bit_slice.v \
-            rtl/phoenix_512bit_supertower.v \
-            macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.pnl.v \
+            tb/sim_hertzbeat_mac.v \
             tb/tb_all_in_one_soc.v
           vvp sim_soc
