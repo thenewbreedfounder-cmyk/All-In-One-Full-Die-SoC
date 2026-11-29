@@ -1,0 +1,45 @@
+{
+  "DESIGN_NAME": "all_in_one_soc_top",
+  "VERILOG_FILES": [
+    "dir::rtl/all_in_one_soc_top.v",
+    "dir::rtl/noc_route_xy.sv",
+    "dir::rtl/noc_router_node.v",
+    "dir::rtl/phoenix_hbm_omni_4bit_slice.v",
+    "dir::rtl/phoenix_512bit_supertower.v"
+  ],
+  "VERILOG_FILES_BLACKBOX": [
+    "dir::macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.pnl.v"
+  ],
+  "EXTRA_LEFS": [
+    "dir::macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.lef"
+  ],
+  "EXTRA_GDS_FILES": [
+    "dir::macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.gds"
+  ],
+  "EXTRA_LIBS": [
+    "dir::macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.lib"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20.0,
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+    0,
+    0,
+    2920,
+    3520
+  ],
+  "PL_TARGET_DENSITY_PCT": 40,
+  "PL_MACRO_HALO": [
+    15,
+    15
+  ],
+  "PL_MACRO_CHANNEL": [
+    30,
+    30
+  ],
+  "RUN_HEURISTIC_DIODE_INSERTION": true,
+  "GRT_ANT_ITERS": 15,
+  "RUN_KLAYOUT_XOR": true,
+  "RUN_MAGIC_DRC": true,
+  "RUN_LVS": true
+}
