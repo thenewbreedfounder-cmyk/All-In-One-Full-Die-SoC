@@ -8,15 +8,14 @@ on:
 jobs:
   openlane-full-die-gds:
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/efabless/openlane2:2.1.9
     steps:
       - name: Checkout All-In-One SoC Repository
         uses: actions/checkout@v4
 
-      - name: Run OpenLane 2 Full-Die Flow (49-Tile NoC+MAC + Dual 512b Phoenix)
-        run: |
-          openlane --pdk sky130A config.json
+      - name: Run LibreLane / OpenLane 2 Full-Die Flow (sky130A)
+        uses: fossi-foundation/librelane-action@main
+        with:
+          arguments: config.json
 
       - name: Upload Finished Full-Die GDSII & Signoff Reports
         if: always()
