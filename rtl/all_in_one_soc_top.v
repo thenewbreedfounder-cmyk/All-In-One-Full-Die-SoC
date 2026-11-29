@@ -7,19 +7,13 @@ module all_in_one_soc_top #(
 )(
     input  wire                   clk,
     input  wire                   rst_n,
-
-    // Host / Off-Chip Packet Ingress (into Tile 0)
     input  wire [3:0]             host_dest_x,
     input  wire [3:0]             host_dest_y,
     input  wire                   host_flit_valid,
     input  wire [63:0]            host_flit_data,
-
-    // Dual Phoenix 4x128-bit Supertowers (1,024-bit Total Parallel Compute)
     input  wire                   phoenix_valid_in,
     input  wire [3:0]             phoenix_op_sel,
     output wire [63:0]            phoenix_summary_out,
-
-    // Global 49-Tile Mesh & MAC Telemetry Outputs
     output wire [NUM_TILES-1:0]   mac_result_valid_vec,
     output wire [31:0]            tile0_mac_result,
     output wire [31:0]            tile48_mac_result,
@@ -27,9 +21,6 @@ module all_in_one_soc_top #(
     output wire                   egress_flit_valid
 );
 
-    // -------------------------------------------------------------------------
-    // 1. 7x7 (49-Node) Lossless NoC Mesh + 49 Hardened Hertzbeat FP16 MAC Macros
-    // -------------------------------------------------------------------------
     wire        node_valid_out [0:NUM_TILES-1];
     wire [2:0]  node_port_out  [0:NUM_TILES-1];
     wire [63:0] node_data_out  [0:NUM_TILES-1];
@@ -65,7 +56,6 @@ module all_in_one_soc_top #(
                     .coproc_local_trig(coproc_trig[IDX])
                 );
 
-                // Hardened 320x320 um SkyWater 130nm Hertzbeat FP16 MAC (with Bounce-Back)
                 hertzbeat_fp16_mac_unit u_hertzbeat_mac (
                     .clk          (clk),
                     .rst_n        (rst_n),
@@ -80,24 +70,12 @@ module all_in_one_soc_top #(
         end
     endgenerate
 
-    assign tile0_mac_result  = mac_res;
+    assign tile0_mac_result  = mac_res[0];
     assign tile48_mac_result = mac_res[NUM_TILES-1];
     assign egress_flit_data  = node_data_out[NUM_TILES-1];
     assign egress_flit_valid = node_valid_out[NUM_TILES-1];
 
-    // -------------------------------------------------------------------------
-    // 2. Dual Phoenix 4x128-Bit Supertowers (8 x 128-Bit = 1,024-Bit Total Width)
-    // -------------------------------------------------------------------------
-    wire [1567:0] mac_bank_flat = {
-        mac_res[48], mac_res[47], mac_res[46], mac_res[45], mac_res[44], mac_res[43], mac_res[42],
-        mac_res[41], mac_res[40], mac_res[39], mac_res[38], mac_res[37], mac_res[36], mac_res[35],
-        mac_res[34], mac_res[33], mac_res[32], mac_res[31], mac_res[30], mac_res[29], mac_res[28],
-        mac_res[27], mac_res[26], mac_res[25], mac_res[24], mac_res[23], mac_res[22], mac_res[21],
-        mac_res[20], mac_res[19], mac_res[18], mac_res[17], mac_res[16], mac_res[15], mac_res[14],
-        mac_res[13], mac_res[12], mac_res[11], mac_res[10], mac_res,  mac_res,  mac_res,
-        mac_res,  mac_res,  mac_res,  mac_res,  mac_res,  mac_res,  mac_res
-    };
-
+    wire [1567:0] mac_bank_flat = {mac_res[0], mac_res[1], mac_res[2], mac_res[3], mac_res[4], mac_res[5], mac_res[6], mac_res[7], mac_res[8], mac_res[9], mac_res[10], mac_res[11], mac_res[12], mac_res[13], mac_res[14], mac_res[15], mac_res[16], mac_res[17], mac_res[18], mac_res[19], mac_res[20], mac_res[21], mac_res[22], mac_res[23], mac_res[24], mac_res[25], mac_res[26], mac_res[27], mac_res[28], mac_res[29], mac_res[30], mac_res[31], mac_res[32], mac_res[33], mac_res[34], mac_res[35], mac_res[36], mac_res[37], mac_res[38], mac_res[39], mac_res[40], mac_res[41], mac_res[42], mac_res[43], mac_res[44], mac_res[45], mac_res[46], mac_res[47], mac_res[48]};
     wire [8191:0] phoenix_bus_a = {5{mac_bank_flat}, mac_bank_flat[351:0]};
     wire [8191:0] phoenix_bus_b = {~mac_bank_flat[351:0], 5{~mac_bank_flat}};
     wire [2047:0] phoenix_out_a;

@@ -1,0 +1,33 @@
+name: Fast RTL & Mesh Simulation Check
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  iverilog-sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Compile & Run Full-Die RTL Testbench
+        run: |
+          iverilog -g2012 -o sim_soc \
+            rtl/all_in_one_soc_top.v \
+            rtl/noc_route_xy.sv \
+            rtl/noc_router_node.v \
+            rtl/phoenix_hbm_omni_4bit_slice.v \
+            rtl/phoenix_512bit_supertower.v \
+            ~/hertzbeat_chip/rtl/hertzbeat_core/hertzbeat_fp16_mac_unit.v \
+            tb/tb_all_in_one_soc.v || \
+          iverilog -g2012 -DFUNCTIONAL -o sim_soc \
+            rtl/all_in_one_soc_top.v \
+            rtl/noc_route_xy.sv \
+            rtl/noc_router_node.v \
+            rtl/phoenix_hbm_omni_4bit_slice.v \
+            rtl/phoenix_512bit_supertower.v \
+            macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.pnl.v \
+            tb/tb_all_in_one_soc.v
+          vvp sim_soc
