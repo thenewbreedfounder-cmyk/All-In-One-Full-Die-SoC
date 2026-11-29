@@ -76,8 +76,8 @@ module all_in_one_soc_top #(
     assign egress_flit_valid = node_valid_out[NUM_TILES-1];
 
     wire [1567:0] mac_bank_flat = {mac_res[0], mac_res[1], mac_res[2], mac_res[3], mac_res[4], mac_res[5], mac_res[6], mac_res[7], mac_res[8], mac_res[9], mac_res[10], mac_res[11], mac_res[12], mac_res[13], mac_res[14], mac_res[15], mac_res[16], mac_res[17], mac_res[18], mac_res[19], mac_res[20], mac_res[21], mac_res[22], mac_res[23], mac_res[24], mac_res[25], mac_res[26], mac_res[27], mac_res[28], mac_res[29], mac_res[30], mac_res[31], mac_res[32], mac_res[33], mac_res[34], mac_res[35], mac_res[36], mac_res[37], mac_res[38], mac_res[39], mac_res[40], mac_res[41], mac_res[42], mac_res[43], mac_res[44], mac_res[45], mac_res[46], mac_res[47], mac_res[48]};
-    wire [8191:0] phoenix_bus_a = {5{mac_bank_flat}, mac_bank_flat[351:0]};
-    wire [8191:0] phoenix_bus_b = {~mac_bank_flat[351:0], 5{(~mac_bank_flat)}};
+    wire [8191:0] phoenix_bus_a = {{5{mac_bank_flat}}, mac_bank_flat[351:0]};
+    wire [8191:0] phoenix_bus_b = {~mac_bank_flat[351:0], {5{(~mac_bank_flat)}}};
     wire [2047:0] phoenix_out_a;
     wire [2047:0] phoenix_out_b;
 
