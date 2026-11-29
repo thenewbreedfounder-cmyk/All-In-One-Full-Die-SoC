@@ -10,7 +10,7 @@
   "CLOCK_PORT": "clk",
   "CLOCK_PERIOD": 12.5,
   "FP_SIZING": "absolute",
-  "DIE_AREA":,
+  "DIE_AREA": [0, 0, 1900, 2100],
   "PL_TARGET_DENSITY_PCT": 40,
   "PL_MACRO_HALO": [15, 15],
   "PL_MACRO_CHANNEL": [30, 30],
