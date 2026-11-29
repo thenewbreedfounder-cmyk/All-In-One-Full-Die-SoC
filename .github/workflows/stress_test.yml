@@ -29,6 +29,6 @@ jobs:
             end
           endmodule
           STUB
-          iverilog -g2012 -o stress_sim tb/tb_stress_4x4.v rtl/*.v mac_stub.v
+          iverilog -g2012 -o stress_sim tb/tb_stress_4x4.v rtl/*.v rtl/*.sv mac_stub.v
           vvp stress_sim | tee stress.log
           grep -q "RESULT: PASS" stress.log
