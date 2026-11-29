@@ -1,4 +1,4 @@
-library ("sky130_fd_sc_hd__tt_025C_1v80") {
+library ("hertzbeat_fp16_mac_unit") {
     define(def_sim_opt,library,string);
     define(default_arc_mode,library,string);
     define(default_constraint_arc_mode,library,string);
