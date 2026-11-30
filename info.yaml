@@ -10,7 +10,7 @@ project:
   top_module: "tt_um_newbreed_all_in_one_soc"
   source_files:
     - "src/tt_um_newbreed_all_in_one_soc.v"
-    - "rtl/all_in_one_soc_top.v"
+    - "rtl/heartbeat_64bit_radial_ring.v"
     - "rtl/noc_route_xy.sv"
     - "rtl/noc_router_node.v"
     - "rtl/phoenix_512bit_supertower.v"
