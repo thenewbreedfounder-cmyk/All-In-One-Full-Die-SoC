@@ -7,8 +7,8 @@
     "CLOCK_PORT": "clk",
     "CLOCK_PERIOD": 20.0,
     "FP_SIZING": "absolute",
-    "DIE_AREA": [0, 0, 350, 350],
-    "PL_TARGET_DENSITY_PCT": 55,
+    "DIE_AREA": [0, 0, 500, 500],
+    "PL_TARGET_DENSITY_PCT": 65,
     "RUN_ANTENNA_REPAIR": true,
     "RUN_POST_GRT_DESIGN_REPAIR": true,
     "RUN_POST_GRT_RESIZER_TIMING": true
