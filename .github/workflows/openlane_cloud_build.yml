@@ -1,0 +1,45 @@
+name: OpenLane 2 Cloud ASIC Build (Sky130A 80MHz)
+
+on:
+  push:
+    branches:
+      - 'feat/v1.2-single-wishbone-80mhz'
+      - 'feat/v1.3-double-wishbone-80mhz'
+      - 'main'
+  workflow_dispatch:
+
+jobs:
+  openlane-pnr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout SoC Repository
+        uses: actions/checkout@v4
+
+      - name: Inspect Config & RTL
+        run: |
+          ls -la
+          find . -maxdepth 3 -name "config.json"
+
+      - name: Install Nix & OpenLane 2 + Sky130A PDK
+        uses: cachix/install-nix-action@v27
+        with:
+          nix_path: nixpkgs=channel:nixos-24.05
+
+      - name: Run OpenLane 2 Flow in Cloud
+        run: |
+          CONFIG_PATH=$(find . -maxdepth 3 -name "config.json" | head -n 1)
+          echo "Using config: $CONFIG_PATH"
+          nix profile install github:efabless/openlane2 --accept-flake-config
+          openlane "$CONFIG_PATH" --run-tag cloud_build_${{ github.run_number }}
+
+      - name: Upload GDSII, Reports & Logs as Cloud Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sky130A-gds-and-reports-${{ github.ref_name }}-run${{ github.run_number }}
+          path: |
+            **/runs/cloud_build_*/final/gds/*.gds
+            **/runs/cloud_build_*/final/metrics.json
+            **/runs/cloud_build_*/**/*.rpt
+          retention-days: 30
