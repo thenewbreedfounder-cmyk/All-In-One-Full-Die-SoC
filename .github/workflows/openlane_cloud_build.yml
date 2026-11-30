@@ -37,7 +37,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sky130A-gds-and-reports-${{ github.ref_name }}-run${{ github.run_number }}
+          name: sky130A-gds-and-reports-${{ github.run_id }}-run${{ github.run_number }}
           path: |
             **/runs/cloud_build_*/final/gds/*.gds
             **/runs/cloud_build_*/final/metrics.json
