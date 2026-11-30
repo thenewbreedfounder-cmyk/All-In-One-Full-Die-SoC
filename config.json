@@ -1,56 +1,15 @@
 {
-  "DESIGN_NAME": "all_in_one_soc_top",
-  "VERILOG_FILES": [
-    "dir::rtl/all_in_one_soc_top.v",
-    "dir::rtl/noc_route_xy.sv",
-    "dir::rtl/noc_router_node.v",
-    "dir::rtl/phoenix_hbm_omni_4bit_slice.v",
-    "dir::rtl/phoenix_512bit_supertower.v"
-  ],
-  "CLOCK_PORT": "clk",
-  "CLOCK_PERIOD": 12.5,
-  "FP_SIZING": "absolute",
-  "DIE_AREA": [0, 0, 1900, 2100],
-  "PL_TARGET_DENSITY_PCT": 40,
-  "PL_MACRO_HALO": [15, 15],
-  "PL_MACRO_CHANNEL": [30, 30],
-  "RUN_HEURISTIC_DIODE_INSERTION": true,
-  "GRT_ANT_ITERS": 15,
-  "GRT_REPAIR_ANTENNAS": true,
-  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.15,
-  "PL_RESIZER_HOLD_MAX_BUFFER_PCT": 80,
-  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.15,
-  "GRT_RESIZER_HOLD_MAX_BUFFER_PCT": 80,
-  "ERROR_ON_HOLD_VIOLATIONS": false,
-  "RUN_KLAYOUT_XOR": true,
-  "RUN_MAGIC_DRC": true,
-  "RUN_LVS": true,
-  "MACROS": {
-    "hertzbeat_fp16_mac_unit": {
-      "gds": ["dir::macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.gds"],
-      "lef": ["dir::macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.lef"],
-      "lib": {
-        "*": ["dir::macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.lib"]
-      },
-      "pnl": ["dir::macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.pnl.v"],
-      "instances": {
-        "gen_row[0].gen_col[0].u_hertzbeat_mac": {"location": [200, 200], "orientation": "N"},
-        "gen_row[0].gen_col[1].u_hertzbeat_mac": {"location": [620, 200], "orientation": "N"},
-        "gen_row[0].gen_col[2].u_hertzbeat_mac": {"location": [1040, 200], "orientation": "N"},
-        "gen_row[0].gen_col[3].u_hertzbeat_mac": {"location": [1460, 200], "orientation": "N"},
-        "gen_row[1].gen_col[0].u_hertzbeat_mac": {"location": [200, 620], "orientation": "N"},
-        "gen_row[1].gen_col[1].u_hertzbeat_mac": {"location": [620, 620], "orientation": "N"},
-        "gen_row[1].gen_col[2].u_hertzbeat_mac": {"location": [1040, 620], "orientation": "N"},
-        "gen_row[1].gen_col[3].u_hertzbeat_mac": {"location": [1460, 620], "orientation": "N"},
-        "gen_row[2].gen_col[0].u_hertzbeat_mac": {"location": [200, 1040], "orientation": "N"},
-        "gen_row[2].gen_col[1].u_hertzbeat_mac": {"location": [620, 1040], "orientation": "N"},
-        "gen_row[2].gen_col[2].u_hertzbeat_mac": {"location": [1040, 1040], "orientation": "N"},
-        "gen_row[2].gen_col[3].u_hertzbeat_mac": {"location": [1460, 1040], "orientation": "N"},
-        "gen_row[3].gen_col[0].u_hertzbeat_mac": {"location": [200, 1460], "orientation": "N"},
-        "gen_row[3].gen_col[1].u_hertzbeat_mac": {"location": [620, 1460], "orientation": "N"},
-        "gen_row[3].gen_col[2].u_hertzbeat_mac": {"location": [1040, 1460], "orientation": "N"},
-        "gen_row[3].gen_col[3].u_hertzbeat_mac": {"location": [1460, 1460], "orientation": "N"}
-      }
-    }
-  }
+    "DESIGN_NAME": "tt_um_newbreed_all_in_one_soc",
+    "VERILOG_FILES": [
+        "dir::src/tt_um_newbreed_all_in_one_soc.v",
+        "dir::rtl/heartbeat_64bit_radial_ring.v"
+    ],
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 20.0,
+    "FP_SIZING": "absolute",
+    "DIE_AREA": [0, 0, 350, 350],
+    "PL_TARGET_DENSITY_PCT": 55,
+    "RUN_ANTENNA_REPAIR": true,
+    "RUN_POST_GRT_DESIGN_REPAIR": true,
+    "RUN_POST_GRT_RESIZER_TIMING": true
 }
