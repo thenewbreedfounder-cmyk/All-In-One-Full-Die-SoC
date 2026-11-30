@@ -1,0 +1,29 @@
+name: Tiny Tapeout Wrapper & Out-and-Back-In Pulse Verification
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  tt-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog & Yosys
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys python3-yaml
+      - name: Validate info.yaml & Top Module
+        run: |
+          python3 -c "import yaml; d=yaml.safe_load(open('info.yaml')); assert d['project']['top_module']=='tt_um_newbreed_all_in_one_soc'; print('info.yaml valid:', d['project']['title'])"
+      - name: Run Out-and-Back-In Pulse Loop Simulation
+        run: |
+          iverilog -g2012 -o tt_pulse_sim.vvp \
+            src/tt_um_newbreed_all_in_one_soc.v \
+            rtl/all_in_one_soc_top.v \
+            rtl/noc_route_xy.sv \
+            rtl/noc_router_node.v \
+            rtl/phoenix_512bit_supertower.v \
+            rtl/phoenix_hbm_omni_4bit_slice.v \
+            macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.pnl.v \
+            tb/tb_tt_pulse_loop.v
+          vvp tt_pulse_sim.vvp
+      - name: Yosys Tiny Tapeout Synthesis Check
+        run: |
+          yosys -p "read_verilog -sv src/tt_um_newbreed_all_in_one_soc.v rtl/all_in_one_soc_top.v rtl/noc_route_xy.sv rtl/noc_router_node.v rtl/phoenix_512bit_supertower.v rtl/phoenix_hbm_omni_4bit_slice.v macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.pnl.v; hierarchy -check -top tt_um_newbreed_all_in_one_soc; proc; opt; check"
