@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-hart:
+  lint-and-verify:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -14,17 +14,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify or Generate HART Telemetry Files
-        run: |
-          mkdir -p hart
-          if [ ! -f hart/HART_SPEC.md ]; then
-            echo "# HART (High-Speed Asynchronous Rudimentary Telemetry)" > hart/HART_SPEC.md
-          fi
-          ls -la hart/
+      - name: Install Verilator
+        run: sudo apt-get update && sudo apt-get install -y verilator
 
-      - name: Commit and push updated artifacts
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@://github.com"
-          git add hart/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update HART telemetry artifacts" && git push)
+      - name: Lint HART SystemVerilog RTL
+        run: verilator --lint-only -Wall hart/hart_top.sv
+
+      - name: Verify Directory Contents
+        run: ls -la hart/
