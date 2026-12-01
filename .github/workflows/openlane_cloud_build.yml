@@ -19,7 +19,7 @@ jobs:
       - name: Inspect Config & RTL
         run: |
           ls -la
-          find . -maxdepth 3 -name "config.json"
+          find . -maxdepth 3 -name "config_10x10.json"
 
       - name: Install Nix & OpenLane 2 + Sky130A PDK
         uses: cachix/install-nix-action@v27
@@ -28,7 +28,7 @@ jobs:
 
       - name: Run OpenLane 2 Flow in Cloud
         run: |
-          CONFIG_PATH=$(find . -maxdepth 3 -name "config.json" | head -n 1)
+          CONFIG_PATH=$(find . -maxdepth 3 -name "config_10x10.json" | head -n 1)
           echo "Using config: $CONFIG_PATH"
           nix profile install github:efabless/openlane2 --accept-flake-config
           openlane "$CONFIG_PATH" --run-tag cloud_build_${{ github.run_number }}
