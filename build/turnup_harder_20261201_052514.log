@@ -1,0 +1,13 @@
+TURNUP_HARDER_START stamp=20261201_052514 cycles=8192 log=build/turnup_harder_20261201_052514.log
+VERIFIER_START id=20261201_052515 repo=/data/data/com.termux/files/home/github/All-In-One-Full-Die-SoC log=build/verifier_512_20261201_052515.log
+VERIFIER_512_DONE cycles=512 x_hits=0 z_hits=0 final_uo=13 final_uio=03 final_oe=fd
+build/tb_512_stress.v:83: $finish called at 5155000 (1ps)
+LOG_SAVED=build/verifier_512_20261201_052515.log
+TURNUP_HARDER_DONE cycles=8192 changes=4691 x_hits=0 z_hits=0 final_uo=00 final_uio=00 final_oe=fd
+build/tb_512_harder.v:98: $finish called at 16399000 (1ps)
+[main b5a1fff] Harder 512 stress pass (20261201_052514)
+ 1 file changed, 131 insertions(+)
+ create mode 100755 turn_up_harder.sh
+To https://github.com/thenewbreedfounder-cmyk/All-In-One-Full-Die-SoC.git
+   844756b..b5a1fff  main -> main
+TURNUP_HARDER_DONE log=build/turnup_harder_20261201_052514.log

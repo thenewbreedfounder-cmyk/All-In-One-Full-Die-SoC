@@ -1,0 +1,63 @@
+`timescale 1ns/1ps
+module tb_expo_512;
+  reg clk = 1'b0, rst_n = 1'b0, ena = 1'b0;
+  reg [7:0] ui_in = 8'd0, uio_in = 8'd0;
+  wire [7:0] uo_out, uio_out, uio_oe;
+  reg [7:0] prev_uo, prev_uio, prev_oe;
+  reg [511:0] bus512;
+  reg [31:0] lfsr;
+  integer cyc, x_cnt, z_cnt, chg_cnt, flips, b;
+
+  tt_um_newbreed_all_in_one_soc uut (
+    .ui_in(ui_in), .uo_out(uo_out), .uio_in(uio_in),
+    .uio_out(uio_out), .uio_oe(uio_oe), .ena(ena), .clk(clk), .rst_n(rst_n)
+  );
+
+  always #1 clk = ~clk;
+
+  initial begin
+    x_cnt = 0; z_cnt = 0; chg_cnt = 0; flips = 0;
+    lfsr = 32'hDEAD_BEEF; bus512 = {64{8'hAA}};
+    rst_n = 1'b0; ena = 1'b0;
+    repeat (8) @(posedge clk);
+    rst_n = 1'b1; ena = 1'b1;
+    prev_uo = uo_out; prev_uio = uio_out; prev_oe = uio_oe;
+
+    for (cyc = 0; cyc < 4194304; cyc = cyc + 1) begin
+      lfsr = {lfsr[30:0], lfsr[31] ^ lfsr[21] ^ lfsr[1] ^ lfsr[0]};
+      case (cyc % 8)
+        0: bus512 = {64{8'hFF}};
+        1: bus512 = {64{8'h00}};
+        2: bus512 = (512'h1 << (cyc % 512));
+        3: bus512 = ~(512'h1 << (cyc % 512));
+        4: bus512 = {16{lfsr}};
+        5: bus512 = {64{lfsr[7:0] ^ lfsr[15:8]}};
+        6: bus512 = {16{cyc[31:0]}};
+        7: bus512 = ~{16{cyc[31:0]}};
+      endcase
+      ui_in  = bus512[7:0] ^ bus512[255:248] ^ bus512[511:504];
+      uio_in = bus512[383:376] ^ bus512[191:184] ^ bus512[63:56];
+      if ((cyc % 512) < 384) begin
+        ena = 1'b1; rst_n = 1'b1;
+      end else begin
+        ena   = ((cyc % 2) != 0);
+        rst_n = !((cyc % 64) == 0);
+      end
+      @(posedge clk);
+      if (uo_out !== prev_uo || uio_out !== prev_uio || uio_oe !== prev_oe) begin
+        chg_cnt = chg_cnt + 1;
+        for (b = 0; b < 8; b = b + 1) begin
+          if (uo_out[b] !== prev_uo[b])   flips = flips + 1;
+          if (uio_out[b] !== prev_uio[b]) flips = flips + 1;
+          if (uio_oe[b] !== prev_oe[b])   flips = flips + 1;
+        end
+        prev_uo = uo_out; prev_uio = uio_out; prev_oe = uio_oe;
+      end
+      if (^uo_out === 1'bx || ^uio_out === 1'bx || ^uio_oe === 1'bx) x_cnt = x_cnt + 1;
+      if (^uo_out === 1'bz || ^uio_out === 1'bz || ^uio_oe === 1'bz) z_cnt = z_cnt + 1;
+    end
+    $display("EXPO_512_DONE cycles=%0d changes=%0d flips=%0d x_hits=%0d z_hits=%0d uo=%h uio=%h oe=%h",
+             cyc, chg_cnt, flips, x_cnt, z_cnt, uo_out, uio_out, uio_oe);
+    $finish;
+  end
+endmodule

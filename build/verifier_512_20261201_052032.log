@@ -1,0 +1,3 @@
+VERIFIER_START id=20261201_052032 repo=/data/data/com.termux/files/home/github/All-In-One-Full-Die-SoC log=build/verifier_512_20261201_052032.log
+VERIFIER_512_DONE cycles=512 x_hits=0 z_hits=0 final_uo=13 final_uio=03 final_oe=fd
+build/tb_512_stress.v:83: $finish called at 5155000 (1ps)

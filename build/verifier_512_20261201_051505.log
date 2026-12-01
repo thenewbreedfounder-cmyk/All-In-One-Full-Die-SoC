@@ -1,0 +1,6 @@
+VERIFIER_START id=20261201_051505 repo=/data/data/com.termux/files/home/github/All-In-One-Full-Die-SoC log=build/verifier_512_20261201_051505.log
+./src/tt_um_newbreed_all_in_one_soc.v:3: error: 'tt_um_newbreed_all_in_one_soc' has already been declared in this scope.
+./rtl/tt_um_newbreed_all_in_one_soc.v:3:      : It was declared here as a module.
+./src/tt_um_newbreed_all_in_one_soc.v:50: error: Module tt_um_newbreed_all_in_one_soc was already declared here: ./rtl/tt_um_newbreed_all_in_one_soc.v:3
+
+COMPILE_FAILED: build/tb_512_stress.vvp was not created

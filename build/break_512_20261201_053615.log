@@ -1,0 +1,4 @@
+BREAK_512_DONE cycles=262144 changes=0 flips=0 x_hits=0 z_hits=0 uo=00 uio=00 oe=fd
+build/tb_break_512.v:54: $finish called at 524303000 (1ps)
+To https://github.com/thenewbreedfounder-cmyk/All-In-One-Full-Die-SoC.git
+   612b428..432f8e1  main -> main

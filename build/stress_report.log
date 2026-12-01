@@ -1,0 +1,8 @@
+./rtl/hertzbeat_core/hertzbeat_fp16_mac_unit.v:2: error: 'hertzbeat_fp16_mac_unit' has already been declared in this scope.
+./macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.pnl.v:1:      : It was declared here as a module.
+./rtl/hertzbeat_core/hertzbeat_fp16_mac_unit.v:227: error: Module hertzbeat_fp16_mac_unit was already declared here: ./macros/hertzbeat_fp16_mac_unit/hertzbeat_fp16_mac_unit.pnl.v:1
+
+./src/tt_um_newbreed_all_in_one_soc.v:3: error: 'tt_um_newbreed_all_in_one_soc' has already been declared in this scope.
+./rtl/tt_um_newbreed_all_in_one_soc.v:3:      : It was declared here as a module.
+./src/tt_um_newbreed_all_in_one_soc.v:50: error: Module tt_um_newbreed_all_in_one_soc was already declared here: ./rtl/tt_um_newbreed_all_in_one_soc.v:3
+

@@ -1,0 +1,14 @@
+TURNUP_MAX_START stamp=20261201_052659 cycles=32768 log=build/turnup_max_20261201_052659.log
+VERIFIER_START id=20261201_052659 repo=/data/data/com.termux/files/home/github/All-In-One-Full-Die-SoC log=build/verifier_512_20261201_052659.log
+VERIFIER_512_DONE cycles=512 x_hits=0 z_hits=0 final_uo=13 final_uio=03 final_oe=fd
+build/tb_512_stress.v:83: $finish called at 5155000 (1ps)
+LOG_SAVED=build/verifier_512_20261201_052659.log
+error: Unable to find the root module "tb_512_max" in the Verilog source.
+     : Perhaps ``-s tb_512_max'' is incorrect?
+1 error(s) during elaboration.
+[main 612b428] Max 512 stress pass (20261201_052659)
+ 1 file changed, 139 insertions(+)
+ create mode 100755 turn_up_max.sh
+To https://github.com/thenewbreedfounder-cmyk/All-In-One-Full-Die-SoC.git
+   b5a1fff..612b428  main -> main
+TURNUP_MAX_DONE log=build/turnup_max_20261201_052659.log

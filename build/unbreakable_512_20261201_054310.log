@@ -1,0 +1,4 @@
+UNBREAKABLE_512_DONE cycles=1048576 changes=855358 flips=3430657 x_hits=0 z_hits=0 uo=0d uio=03 oe=fd
+build/tb_unbreakable_512.v:52: $finish called at 2097167000 (1ps)
+To https://github.com/thenewbreedfounder-cmyk/All-In-One-Full-Die-SoC.git
+   432f8e1..a0be985  main -> main

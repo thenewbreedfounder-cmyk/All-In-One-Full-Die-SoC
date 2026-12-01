@@ -1,0 +1,6 @@
+TURNUP_EXTRA_START stamp=20261201_052807 cycles=65536 log=build/turnup_extra_20261201_052807.log
+error: Unable to find the root module "tb_512_extra" in the Verilog source.
+     : Perhaps ``-s tb_512_extra'' is incorrect?
+1 error(s) during elaboration.
+EXTRA_COMPILE_OR_RTL_FAILED log=build/turnup_extra_20261201_052807.log
+TURNUP_EXTRA_DONE log=build/turnup_extra_20261201_052807.log

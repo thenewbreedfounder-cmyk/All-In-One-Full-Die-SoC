@@ -1,0 +1,12 @@
+FAST_PASS_START stamp=20261201_052032 log=build/fast_pass_20261201_052032.log
+VERIFIER_START id=20261201_052032 repo=/data/data/com.termux/files/home/github/All-In-One-Full-Die-SoC log=build/verifier_512_20261201_052032.log
+VERIFIER_512_DONE cycles=512 x_hits=0 z_hits=0 final_uo=13 final_uio=03 final_oe=fd
+build/tb_512_stress.v:83: $finish called at 5155000 (1ps)
+LOG_SAVED=build/verifier_512_20261201_052032.log
+[main fe39a65] Fast 512 wiring pass (20261201_052032)
+ 2 files changed, 127 insertions(+)
+ create mode 100755 fast_wire_and_push.sh
+ create mode 100755 run_512_verifier.sh
+To https://github.com/thenewbreedfounder-cmyk/All-In-One-Full-Die-SoC.git
+   a79f203..fe39a65  main -> main
+FAST_PASS_DONE log=build/fast_pass_20261201_052032.log
