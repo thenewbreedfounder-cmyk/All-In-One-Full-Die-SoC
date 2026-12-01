@@ -1,14 +1,13 @@
-// High-Speed Asynchronous Rudimentary Telemetry (HART) Top Module
+// High-Speed Asynchronous Rudimentary Telemetry (HART) Dual-Fabric Top
 module hart_top #(
-    parameter int DATA_WIDTH = 32,
-    parameter int FIFO_DEPTH = 8
+    parameter int DATA_WIDTH = 32
 ) (
-    // Asynchronous Sensor / Die Telemetry Domain
+    // Asynchronous External Sensor / Edge Ring Handshake
     input  logic                  async_req_i,
     output logic                  async_ack_o,
-    input  logic [DATA_WIDTH-1:0] telemetry_data_i,
+    input  logic [DATA_WIDTH-1:0] async_telemetry_i,
 
-    // SoC Readout Clock Domain
+    // SoC Readout Interface
     input  logic                  soc_clk_i,
     input  logic                  soc_rst_ni,
     output logic                  pkt_valid_o,
@@ -16,34 +15,64 @@ module hart_top #(
     output logic [DATA_WIDTH-1:0] pkt_data_o
 );
 
-    // 2-FF Synchronizer for 4-phase asynchronous handshake
-    logic [1:0] req_sync;
-    logic [DATA_WIDTH-1:0] latched_data;
+    // 3-Stage Cross-Coupled Asynchronous Synchronizer Bridge (Bottom-Left X-Cells)
+    logic [2:0] req_pipe;
+    logic [DATA_WIDTH-1:0] bridge_data;
+    logic                  bridge_valid;
+    logic                  bridge_ready;
 
     always_ff @(posedge soc_clk_i or negedge soc_rst_ni) begin
         if (!soc_rst_ni) begin
-            req_sync     <= 2'b00;
+            req_pipe     <= 3'b000;
             async_ack_o  <= 1'b0;
-            latched_data <= '0;
-            pkt_valid_o  <= 1'b0;
-            pkt_data_o   <= '0;
+            bridge_data  <= '0;
+            bridge_valid <= 1'b0;
         end else begin
-            req_sync <= {req_sync[0], async_req_i};
+            req_pipe <= {req_pipe[1:0], async_req_i};
 
-            if (req_sync[1] && !async_ack_o && !pkt_valid_o) begin
-                latched_data <= telemetry_data_i;
-                pkt_data_o   <= telemetry_data_i;
-                pkt_valid_o  <= 1'b1;
+            if (req_pipe[2] && !async_ack_o && !bridge_valid) begin
+                bridge_data  <= async_telemetry_i;
+                bridge_valid <= 1'b1;
                 async_ack_o  <= 1'b1;
             end else begin
-                if (!req_sync[1]) begin
+                if (!req_pipe[2]) begin
                     async_ack_o <= 1'b0;
                 end
-                if (pkt_valid_o && pkt_ready_i) begin
-                    pkt_valid_o <= 1'b0;
+                if (bridge_valid && bridge_ready) begin
+                    bridge_valid <= 1'b0;
                 end
             end
         end
     end
+
+    // Central Diamond Router Instance (Left 2x2 Hub -> Right 4x4 Array Readout)
+    logic [3:0]            hub_valid_i, hub_ready_o;
+    logic [DATA_WIDTH-1:0] hub_data_i;
+    logic [3:0]            hub_valid_o, hub_ready_i;
+    logic [DATA_WIDTH-1:0] hub_data_o;
+
+    assign hub_valid_i   = {3'b000, bridge_valid};
+    assign bridge_ready  = hub_ready_o[0];
+    assign hub_data_i[0] = bridge_data;
+    assign hub_data_i[1] = '0;
+    assign hub_data_i[2] = '0;
+    assign hub_data_i[3] = '0;
+
+    assign hub_ready_i   = {pkt_ready_i, 3'b111};
+    assign pkt_valid_o   = hub_valid_o[3];
+    assign pkt_data_o    = hub_data_o[3];
+
+    hart_diamond_router #(
+        .DATA_WIDTH(DATA_WIDTH)
+    ) u_central_hub (
+        .clk_i        (soc_clk_i),
+        .rst_ni       (soc_rst_ni),
+        .port_valid_i (hub_valid_i),
+        .port_ready_o (hub_ready_o),
+        .port_data_i  (hub_data_i),
+        .port_valid_o (hub_valid_o),
+        .port_ready_i (hub_ready_i),
+        .port_data_o  (hub_data_o)
+    );
 
 endmodule

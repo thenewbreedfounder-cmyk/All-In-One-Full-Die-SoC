@@ -17,8 +17,8 @@ jobs:
       - name: Install Verilator
         run: sudo apt-get update && sudo apt-get install -y verilator
 
-      - name: Lint HART SystemVerilog RTL
-        run: verilator --lint-only -Wall hart/hart_top.sv
+      - name: Lint HART Mesh SystemVerilog RTL
+        run: verilator --lint-only -Wall --top-module hart_top hart/hart_diamond_router.sv hart/hart_top.sv
 
-      - name: Verify Directory Contents
+      - name: Verify HART Files
         run: ls -la hart/
