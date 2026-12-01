@@ -1,0 +1,30 @@
+name: HART Telemetry Build & Verify
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-hart:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify or Generate HART Telemetry Files
+        run: |
+          mkdir -p hart
+          if [ ! -f hart/HART_SPEC.md ]; then
+            echo "# HART (High-Speed Asynchronous Rudimentary Telemetry)" > hart/HART_SPEC.md
+          fi
+          ls -la hart/
+
+      - name: Commit and push updated artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@://github.com"
+          git add hart/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update HART telemetry artifacts" && git push)
