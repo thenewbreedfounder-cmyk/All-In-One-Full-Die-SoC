@@ -1,0 +1,61 @@
+/data/data/com.termux/files/home/github/Hertzbeat/rtl/hertzbeat_core:
+total 31
+drwx------. 2 u0_a487 u0_a487 3452 Nov 30 17:21 .
+drwx------. 3 u0_a487 u0_a487 3452 Nov 30 17:21 ..
+-rw-------. 1 u0_a487 u0_a487 4400 Nov 30 17:21 clean_fp16_to_fp32_mac_3stage.v
+-rw-------. 1 u0_a487 u0_a487  404 Nov 30 17:21 hertzbeat_core.v
+-rw-------. 1 u0_a487 u0_a487 8896 Nov 30 17:21 hertzbeat_fp16_mac_unit.v
+
+/data/data/com.termux/files/home/github/New-Breed-Phoenix-Omni-Project-:
+total 82
+-rw-------. 1 u0_a487 u0_a487 17182 Nov 30 11:18 -tree -r --name-only "$ref" |
+drwx------. 5 u0_a487 u0_a487  3452 Nov 30 16:11 .
+drwx------. 7 u0_a487 u0_a487  3452 Nov 30 16:08 ..
+drwx------. 7 u0_a487 u0_a487  3452 Dec  1 02:26 .git
+drwx------. 3 u0_a487 u0_a487  3452 Nov 30 16:11 .github
+-rw-------. 1 u0_a487 u0_a487     9 Nov 30 16:11 .gitignore
+-rw-------. 1 u0_a487 u0_a487   294 Nov 30 16:11 config.json
+-rw-------. 1 u0_a487 u0_a487 10146 Nov 30 16:11 phoenix_hbm_omni_4bit.v
+-rw-------. 1 u0_a487 u0_a487  8329 Nov 30 16:11 phoenix_hbm_omni_4bit_slice.v
+drwx------. 4 u0_a487 u0_a487  3452 Nov 30 16:11 research
+-rw-------. 1 u0_a487 u0_a487  3222 Nov 30 16:11 tb_512_vertical_2d_demo.v
+-rw-------. 1 u0_a487 u0_a487  1735 Nov 30 16:11 tb_phoenix.v
+-rw-------. 1 u0_a487 u0_a487  3628 Nov 30 16:11 tb_width_ladder_64_to_512.v
+
+rtl:
+total 55
+drwx------.  3 u0_a487 u0_a487 3452 Dec  1 03:14 .
+drwx------. 10 u0_a487 u0_a487 3452 Dec  1 03:40 ..
+-rw-------.  1 u0_a487 u0_a487 4551 Dec  1 01:28 all_in_one_soc_top.v
+-rw-------.  1 u0_a487 u0_a487 4036 Nov 30 18:26 heartbeat_64bit_radial_ring.v
+-rw-------.  1 u0_a487 u0_a487 4889 Dec  1 03:39 next_best_chip_top.v
+-rw-------.  1 u0_a487 u0_a487 1055 Nov 30 16:08 noc_route_xy.sv
+-rw-------.  1 u0_a487 u0_a487 2281 Nov 30 16:08 noc_router_node.v
+-rw-------.  1 u0_a487 u0_a487 1152 Nov 30 16:08 phoenix_512bit_supertower.v
+-rw-------.  1 u0_a487 u0_a487 8329 Nov 30 16:08 phoenix_hbm_omni_4bit_slice.v
+drwx------.  2 u0_a487 u0_a487 3452 Nov 30 18:26 wishbone
+
+rtl/wishbone:
+total 11
+drwx------. 2 u0_a487 u0_a487 3452 Nov 30 18:26 .
+drwx------. 3 u0_a487 u0_a487 3452 Dec  1 03:14 ..
+-rw-------. 1 u0_a487 u0_a487 2703 Nov 30 18:26 wb_b4_csr_interconnect.v
+rtl/all_in_one_soc_top.v:3:module all_in_one_soc_top #(
+rtl/noc_route_xy.sv:3:module noc_route_xy #(
+rtl/noc_router_node.v:3:module noc_router_node #(
+rtl/phoenix_512bit_supertower.v:2:module phoenix_512bit_supertower (
+rtl/phoenix_hbm_omni_4bit_slice.v:3:module phoenix_hbm_omni_4bit_slice #(
+rtl/heartbeat_64bit_radial_ring.v:7:module heartbeat_64bit_radial_ring (
+rtl/wishbone/wb_b4_csr_interconnect.v:3:module wb_b4_csr_interconnect #(
+rtl/next_best_chip_top.v:2:module nb_bus_buf #(parameter WIDTH=1)(input wire [WIDTH-1:0] in_sig, output wire [WIDTH-1:0] out_sig);
+rtl/next_best_chip_top.v:8:module next_best_chip_top #(
+/data/data/com.termux/files/home/github/New-Breed-Phoenix-Omni-Project-/phoenix_hbm_omni_4bit.v:3:module phoenix_hbm_omni_4bit #(
+/data/data/com.termux/files/home/github/New-Breed-Phoenix-Omni-Project-/phoenix_hbm_omni_4bit_slice.v:3:module phoenix_hbm_omni_4bit_slice #(
+/data/data/com.termux/files/home/github/New-Breed-Phoenix-Omni-Project-/tb_512_vertical_2d_demo.v:2:module phoenix_512bit_supertower (
+/data/data/com.termux/files/home/github/New-Breed-Phoenix-Omni-Project-/tb_512_vertical_2d_demo.v:29:module tb_512_vertical_2d_demo;
+/data/data/com.termux/files/home/github/New-Breed-Phoenix-Omni-Project-/tb_phoenix.v:3:module tb_phoenix;
+/data/data/com.termux/files/home/github/New-Breed-Phoenix-Omni-Project-/tb_width_ladder_64_to_512.v:2:module phoenix_nbit_tower #(
+/data/data/com.termux/files/home/github/New-Breed-Phoenix-Omni-Project-/tb_width_ladder_64_to_512.v:37:module tb_width_ladder_64_to_512;
+/data/data/com.termux/files/home/github/Hertzbeat/rtl/hertzbeat_core/clean_fp16_to_fp32_mac_3stage.v:2:module clean_fp16_to_fp32_mac_3stage (
+/data/data/com.termux/files/home/github/Hertzbeat/rtl/hertzbeat_core/hertzbeat_core.v:2:module hertzbeat_core (
+/data/data/com.termux/files/home/github/Hertzbeat/rtl/hertzbeat_core/hertzbeat_fp16_mac_unit.v:2:module hertzbeat_fp16_mac_unit (
