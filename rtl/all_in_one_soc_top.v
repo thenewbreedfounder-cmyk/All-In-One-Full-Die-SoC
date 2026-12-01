@@ -1,8 +1,8 @@
 `default_nettype none
 
 module all_in_one_soc_top #(
-    parameter integer GRID_X = 10,
-    parameter integer GRID_Y = 10,
+    parameter integer GRID_X = 9,
+    parameter integer GRID_Y = 9,
     parameter integer NUM_TILES = GRID_X * GRID_Y
 )(
     input  wire                   clk,
