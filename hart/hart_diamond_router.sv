@@ -1,6 +1,6 @@
-// Asynchronous 4-Port Diamond Router (Diagonal Mesh Switch)
+// Power-Optimized Asynchronous 4-Port Diamond Router (Zero-Idle-Toggle, Full Bus Width)
 module hart_diamond_router #(
-    parameter int DATA_WIDTH = 32
+    parameter int DATA_WIDTH = 64
 ) (
     input  logic                  clk_i,
     input  logic                  rst_ni,
@@ -14,17 +14,7 @@ module hart_diamond_router #(
     output logic [DATA_WIDTH-1:0] port_data_o [4]
 );
 
-    logic [1:0] rr_ptr;
-
-    always_ff @(posedge clk_i or negedge rst_ni) begin
-        if (!rst_ni) begin
-            rr_ptr <= 2'd0;
-        end else if (|port_valid_i) begin
-            rr_ptr <= rr_ptr + 2'd1;
-        end
-    end
-
-    // Rudimentary wormhole/pass-through diagonal cross-routing
+    // Operand-isolated diagonal crossover: outputs only toggle when valid & ready
     always_comb begin
         port_valid_o = 4'b0000;
         port_ready_o = 4'b0000;
@@ -32,7 +22,7 @@ module hart_diamond_router #(
             port_data_o[i] = '0;
         end
 
-        // Cross-diagonal pass-through: NW(0)<->SE(3), NE(1)<->SW(2)
+        // NW(0) <-> SE(3)
         if (port_valid_i[0] && port_ready_i[3]) begin
             port_valid_o[3] = 1'b1;
             port_data_o[3]  = port_data_i[0];
@@ -43,6 +33,8 @@ module hart_diamond_router #(
             port_data_o[0]  = port_data_i[3];
             port_ready_o[3] = 1'b1;
         end
+
+        // NE(1) <-> SW(2)
         if (port_valid_i[1] && port_ready_i[2]) begin
             port_valid_o[2] = 1'b1;
             port_data_o[2]  = port_data_i[1];

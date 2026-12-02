@@ -6,7 +6,7 @@ module nb_bus_buf #(parameter WIDTH=1)(input wire [WIDTH-1:0] in_sig, output wir
 endmodule
 
 module next_best_chip_top #(
-  parameter GRID_X=9, parameter GRID_Y=9, parameter DATA_W=512,
+  parameter GRID_X=10, parameter GRID_Y=10, parameter DATA_W=512,
   parameter ADDR_W=64, parameter RING_W=64, parameter HBM_SLICE_W=4
 )(
   input wire clk, rst_n, wb_cyc_i, wb_stb_i, wb_we_i, ext_in_valid, ext_we_in,

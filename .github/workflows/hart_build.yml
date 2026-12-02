@@ -1,4 +1,4 @@
-name: HART Infinity Loop & Full-Die Verify
+name: Full-Die SoC & HART Infinity Loop Optimize & Verify
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  lint-and-verify:
+  full-chip-optimize-and-verify:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -14,13 +14,29 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Verilator
-        run: sudo apt-get update && sudo apt-get install -y verilator
+      - name: Validate config.json & info.yaml
+        run: |
+          python3 -c "import json; cfg=json.load(open('config.json')); print('config.json OK - keys:', len(cfg))"
+          head -n 35 info.yaml || true
 
-      - name: Lint Full-Die Top + 64-Bit HART Infinity Loop
+      - name: Install Verilator, Icarus Verilog & Yosys
+        run: sudo apt-get update && sudo apt-get install -y verilator iverilog yosys
+
+      - name: Strict Lint Full-Die Top + 64-Bit HART Infinity Loop
         run: |
           verilator --lint-only -Wall -Wno-DECLFILENAME \
             --top-module tt_um_newbreed_all_in_one_soc \
             hart/hart_diamond_router.sv \
             hart/hart_top.sv \
             src/*.v
+
+      - name: Run Full-Chip Yosys Logic & Area Optimization (opt -full)
+        run: |
+          yosys -p "read_verilog -sv hart/hart_diamond_router.sv hart/hart_top.sv src/*.v; synth -top tt_um_newbreed_all_in_one_soc; opt -full; abc; opt_clean -purge; stat"
+
+      - name: Run Chip Simulation Suite (if present)
+        run: |
+          if [ -f "./scripts/run_chip.sh" ]; then
+            chmod +x ./scripts/run_chip.sh
+            ./scripts/run_chip.sh
+          fi

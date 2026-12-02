@@ -6,9 +6,11 @@ project:
   description: "4x4 XY-routed NoC mesh with Hertzbeat FP16 MAC tiles, dual Phoenix 512-bit supertowers, and out-and-back-in pulse loopback."
   language: "Verilog"
   clock_hz: 50000000
-  tiles: "4x2"
+  tiles: "8x2"
   top_module: "tt_um_newbreed_all_in_one_soc"
   source_files:
+    - ../hart/hart_diamond_router.sv
+    - ../hart/hart_top.sv
     - "src/tt_um_newbreed_all_in_one_soc.v"
     - "rtl/heartbeat_64bit_radial_ring.v"
     - "rtl/noc_route_xy.sv"

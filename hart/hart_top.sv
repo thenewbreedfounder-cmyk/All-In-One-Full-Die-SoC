@@ -1,8 +1,8 @@
-// High-Speed Asynchronous Rudimentary Telemetry (HART) Dual-Fabric Top
+// Power & Wirelength-Optimized HART Infinity Loop Top (Full Unshrunk Data Width)
 module hart_top #(
-    parameter int DATA_WIDTH = 32
+    parameter int DATA_WIDTH = 64
 ) (
-    // Asynchronous External Sensor / Edge Ring Handshake
+    // Asynchronous Shared Radial Ring Central Bus Interface
     input  logic                  async_req_i,
     output logic                  async_ack_o,
     input  logic [DATA_WIDTH-1:0] async_telemetry_i,
@@ -15,11 +15,14 @@ module hart_top #(
     output logic [DATA_WIDTH-1:0] pkt_data_o
 );
 
-    // 3-Stage Cross-Coupled Asynchronous Synchronizer Bridge (Bottom-Left X-Cells)
-    logic [2:0] req_pipe;
+    // 3-Stage Cross-Coupled Asynchronous Synchronizer Bridge (Zero-Glitch Capture)
+    logic [2:0]            req_pipe;
     logic [DATA_WIDTH-1:0] bridge_data;
     logic                  bridge_valid;
     logic                  bridge_ready;
+
+    // Clock-enabled capture: 64-bit register only toggles on fresh handshake edge
+    wire capture_en = req_pipe[2] && !async_ack_o && !bridge_valid;
 
     always_ff @(posedge soc_clk_i or negedge soc_rst_ni) begin
         if (!soc_rst_ni) begin
@@ -30,7 +33,7 @@ module hart_top #(
         end else begin
             req_pipe <= {req_pipe[1:0], async_req_i};
 
-            if (req_pipe[2] && !async_ack_o && !bridge_valid) begin
+            if (capture_en) begin
                 bridge_data  <= async_telemetry_i;
                 bridge_valid <= 1'b1;
                 async_ack_o  <= 1'b1;
@@ -45,7 +48,7 @@ module hart_top #(
         end
     end
 
-    // Central Diamond Router Instance (Left 2x2 Hub -> Right 4x4 Array Readout)
+    // Central Diamond Crossover Router (Infinity Loop Waist)
     logic [3:0]            hub_valid_i, hub_ready_o;
     logic [DATA_WIDTH-1:0] hub_data_i;
     logic [3:0]            hub_valid_o, hub_ready_i;
