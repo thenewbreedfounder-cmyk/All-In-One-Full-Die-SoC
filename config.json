@@ -1,10 +1,21 @@
 {
   "DESIGN_NAME": "tt_um_newbreed_all_in_one_soc",
   "VERILOG_FILES": [
-    "dir::src/tt_um_newbreed_all_in_one_soc.v",
+    "dir::hart/hart_diamond_router.sv",
+    "dir::hart/hart_top.sv",
+    "dir::rtl/all_in_one_soc_top.v",
     "dir::rtl/heartbeat_64bit_radial_ring.v",
-    "dir::../hart/hart_diamond_router.sv",
-    "dir::../hart/hart_top.sv"
+    "dir::rtl/hertzbeat_core/hertzbeat_fp16_mac_unit.v",
+    "dir::rtl/next_best_chip_top.v",
+    "dir::rtl/noc_route_xy.sv",
+    "dir::rtl/noc_router.v",
+    "dir::rtl/noc_router_node.v",
+    "dir::rtl/phoenix_512bit_supertower.v",
+    "dir::rtl/phoenix_fifo.v",
+    "dir::rtl/phoenix_hbm_omni_4bit_slice.v",
+    "dir::rtl/tt_um_newbreed_all_in_one_soc.v",
+    "dir::rtl/wishbone/wb_b4_csr_interconnect.v",
+    "dir::src/tt_um_newbreed_all_in_one_soc.v"
   ],
   "CLOCK_PORT": "clk",
   "CLOCK_PERIOD": 20.0,
