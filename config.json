@@ -1,15 +1,26 @@
 {
-    "DESIGN_NAME": "tt_um_newbreed_all_in_one_soc",
-    "VERILOG_FILES": [
-        "dir::src/tt_um_newbreed_all_in_one_soc.v",
-        "dir::rtl/heartbeat_64bit_radial_ring.v"
-    ],
-    "CLOCK_PORT": "clk",
-    "CLOCK_PERIOD": 20.0,
-    "FP_SIZING": "absolute",
-    "DIE_AREA": [0, 0, 500, 500],
-    "PL_TARGET_DENSITY_PCT": 65,
-    "RUN_ANTENNA_REPAIR": true,
-    "RUN_POST_GRT_DESIGN_REPAIR": true,
-    "RUN_POST_GRT_RESIZER_TIMING": true
+  "DESIGN_NAME": "tt_um_newbreed_all_in_one_soc",
+  "VERILOG_FILES": [
+    "dir::src/tt_um_newbreed_all_in_one_soc.v",
+    "dir::rtl/heartbeat_64bit_radial_ring.v",
+    "dir::../hart/hart_diamond_router.sv",
+    "dir::../hart/hart_top.sv"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20.0,
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+    0,
+    0,
+    500,
+    500
+  ],
+  "PL_TARGET_DENSITY_PCT": 65,
+  "RUN_ANTENNA_REPAIR": true,
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "RUN_POST_GRT_RESIZER_TIMING": true,
+  "RT_MIN_LAYER": "met1",
+  "RT_MAX_LAYER": "met3",
+  "PL_TARGET_DENSITY": 0.65,
+  "GRT_ADJUSTMENT": 0.15
 }

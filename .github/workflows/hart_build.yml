@@ -1,4 +1,4 @@
-name: HART Telemetry Build & Verify
+name: HART Infinity Loop & Full-Die Verify
 
 on:
   push:
@@ -17,8 +17,10 @@ jobs:
       - name: Install Verilator
         run: sudo apt-get update && sudo apt-get install -y verilator
 
-      - name: Lint HART Mesh SystemVerilog RTL
-        run: verilator --lint-only -Wall --top-module hart_top hart/hart_diamond_router.sv hart/hart_top.sv
-
-      - name: Verify HART Files
-        run: ls -la hart/
+      - name: Lint Full-Die Top + 64-Bit HART Infinity Loop
+        run: |
+          verilator --lint-only -Wall -Wno-DECLFILENAME \
+            --top-module tt_um_newbreed_all_in_one_soc \
+            hart/hart_diamond_router.sv \
+            hart/hart_top.sv \
+            src/*.v
