@@ -28,7 +28,7 @@ jobs:
           STUB
           iverilog -g2012 -o tt_pulse_sim.vvp \
             src/tt_um_newbreed_all_in_one_soc.v \
-            rtl/heartbeat_64bit_radial_ring.v \
+            hart/hart_diamond_router.sv hart/hart_top.sv rtl/heartbeat_64bit_radial_ring.v \
             rtl/noc_route_xy.sv \
             rtl/noc_router_node.v \
             rtl/phoenix_512bit_supertower.v \
@@ -38,4 +38,4 @@ jobs:
           vvp tt_pulse_sim.vvp
       - name: Yosys Tiny Tapeout Hierarchy Check
         run: |
-          yosys -p "read_verilog -sv src/tt_um_newbreed_all_in_one_soc.v rtl/heartbeat_64bit_radial_ring.v rtl/noc_route_xy.sv rtl/noc_router_node.v rtl/phoenix_512bit_supertower.v rtl/phoenix_hbm_omni_4bit_slice.v hertzbeat_sim_stub.v; hierarchy -check -top tt_um_newbreed_all_in_one_soc; proc; opt; check"
+          yosys -p "read_verilog -sv src/tt_um_newbreed_all_in_one_soc.v hart/hart_diamond_router.sv hart/hart_top.sv rtl/heartbeat_64bit_radial_ring.v rtl/noc_route_xy.sv rtl/noc_router_node.v rtl/phoenix_512bit_supertower.v rtl/phoenix_hbm_omni_4bit_slice.v hertzbeat_sim_stub.v; hierarchy -check -top tt_um_newbreed_all_in_one_soc; proc; opt; check"
