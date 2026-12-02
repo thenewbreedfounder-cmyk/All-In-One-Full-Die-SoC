@@ -1,6 +1,8 @@
 {
   "DESIGN_NAME": "all_in_one_soc_top",
   "VERILOG_FILES": [
+    "dir::hart/hart_top.sv",
+    "dir::hart/hart_diamond_router.sv",
     "dir::rtl/all_in_one_soc_top.v",
     "dir::rtl/noc_route_xy.sv",
     "dir::rtl/noc_router_node.v",
@@ -764,5 +766,7 @@
   "GRT_ALLOW_CONGESTION": true,
   "FP_PDN_VPITCH": 60.0,
   "FP_PDN_HPITCH": 60.0,
-  "GRT_ADJUSTMENT": 0.25
+  "GRT_ADJUSTMENT": 0.25,
+  "RT_MIN_LAYER": "met1",
+  "RT_MAX_LAYER": "met3"
 }

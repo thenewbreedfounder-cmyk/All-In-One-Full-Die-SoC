@@ -1,8 +1,8 @@
 `default_nettype none
 
 module all_in_one_soc_top #(
-    parameter integer GRID_X = 9,
-    parameter integer GRID_Y = 9,
+    parameter integer GRID_X = 10,
+    parameter integer GRID_Y = 10,
     parameter integer NUM_TILES = GRID_X * GRID_Y
 )(
     input  wire                   clk,
@@ -101,6 +101,27 @@ module all_in_one_soc_top #(
 
     assign phoenix_summary_out = phoenix_out_a[63:0]    ^ phoenix_out_a[1087:1024] ^
                                  phoenix_out_b[575:512] ^ phoenix_out_b[1599:1536];
+
+
+    // Full 64-Bit HART Infinity Loop on Shared Central Egress Bus (Zero Bus Shrinking)
+    wire        hart_async_ack;
+    wire        hart_pkt_valid;
+    wire [63:0] hart_pkt_data;
+
+    hart_top #(
+        .DATA_WIDTH(64)
+    ) u_hart_infinity_loop (
+        .async_req_i       (egress_flit_valid),
+        .async_ack_o       (hart_async_ack),
+        .async_telemetry_i (egress_flit_data),
+        .soc_clk_i         (clk),
+        .soc_rst_ni        (rst_n),
+        .pkt_valid_o       (hart_pkt_valid),
+        .pkt_ready_i       (1'b1),
+        .pkt_data_o        (hart_pkt_data)
+    );
+
+    wire _unused_hart = &{1'b0, hart_async_ack, hart_pkt_valid, hart_pkt_data};
 
 endmodule
 `default_nettype wire
