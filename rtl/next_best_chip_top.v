@@ -31,12 +31,7 @@ module next_best_chip_top #(
 
   wire [31:0] csr_ctrl, csr_fp32;
   wire [15:0] csr_a16, csr_b16;
-  wb_b4_csr_interconnect u_wb(
-    .clk(sys_clk), .rst_n(sys_rst_n), .wb_cyc_i(wb_cyc_i), .wb_stb_i(wb_stb_i),
-    .wb_we_i(wb_we_i), .wb_adr_i(wb_adr_i), .wb_dat_i(wb_dat_i),
-    .wb_dat_o(wb_dat_o), .wb_ack_o(wb_ack_o),
-    .csr_ctrl_o(csr_ctrl), .fp16_a_o(csr_a16), .fp16_b_o(csr_b16), .fp32_c_o(csr_fp32)
-  );
+  wb_b4_csr_interconnect u_wb(.clk(sys_clk), .rst_n(sys_rst_n), .wbs_cyc_i(wb_cyc_i), .wbs_stb_i(wb_stb_i), .wbs_we_i(wb_we_i), .wbs_adr_i(wb_adr_i), .wbs_dat_i(wb_dat_i), .wbs_sel_i(4'hF), .wbs_stall_o(), .wbs_ack_o(wb_ack_o), .wbs_dat_o(wb_dat_o), .tile_pulse_en_o(), .tile_cfg_weight_o(), .tile_busy_i(), .hbm_status_i(), .noc_status_i());
 
   wire [ADDR_W-1:0] a0, a1, aa;
   wire [DATA_W-1:0] d0, d1, ad, cr, st;
@@ -54,9 +49,9 @@ module next_best_chip_top #(
   wire [DATA_W-1:0] mw = ext_in_valid ? ext_data_in : ad;
   wire mwe = ext_in_valid ? ext_we_in : aw;
 
-  cache_bank_64 u_cm(
-    .clk(sys_clk), .rst_n(sys_rst_n), .addr_in(ma), .data_in(mw),
-    .we_in(mwe), .data_out(cr), .ack(ca)
+  cache_bank_64 #(.WIDTH(DATA_W)) u_cm(
+    .clk(sys_clk), .rst_n(sys_rst_n), .we(mwe), .re(~mwe),
+    .addr(ma), .wdata(mw), .rdata(cr), .ready(ca)
   );
 
   wire [63:0] fd;
@@ -75,15 +70,19 @@ module next_best_chip_top #(
     .valid_out(phoenix_valid_out), .ring_saturated(ring_saturated)
   );
 
+  wire [2047:0] st_wide;
+  assign st = st_wide[DATA_W-1:0];
   phoenix_512bit_supertower u_ps(
-    .clk(sys_clk), .rst_n(sys_rst_n), .in_valid(ext_in_valid | ca),
-    .data_in(mw ^ cr), .hbm_slice(central_hbm_out[HBM_SLICE_W-1:0]),
-    .data_out(st)
+    .clk(sys_clk), .rst_n(sys_rst_n), .central_in_valid(ext_in_valid | ca),
+    .op_sel(op_sel), .central_hbm_in({16{mw ^ cr}}), .quad_core_out(st_wide)
   );
 
+  wire rr_valid;
+  wire [7:0] rr_charge;
   heartbeat_64bit_radial_ring u_rr(
-    .clk(sys_clk), .rst_n(sys_rst_n),
-    .pulse_in(ring_pulse_in ^ central_hbm_out), .pulse_out(ring_pulse_out)
+    .clk(sys_clk), .rst_n(sys_rst_n), .central_in_valid(ext_in_valid | phoenix_valid_out),
+    .central_in_data(ring_pulse_in ^ central_hbm_out), .bleed_en(1'b0), .bleed_rate(4'd0),
+    .central_out_valid(rr_valid), .central_out_data(ring_pulse_out), .ring_charge_level(rr_charge)
   );
 
   localparam N = GRID_X * GRID_Y;
