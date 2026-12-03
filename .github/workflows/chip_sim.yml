@@ -25,6 +25,7 @@ jobs:
             rtl/*.sv
             rtl/wishbone/*.v
             rtl/hertzbeat_core/*.v
+            hart/*.sv
           )
           shopt -u nullglob
           printf 'Sources:\n%s\n' "${SRCS[@]}"
