@@ -105,9 +105,17 @@ module next_best_chip_top #(
           .a_fp16(al), .b_fp16(bl), .c_fp32(cl),
           .result_fp32(ta[I]), .result_valid(tv[I])
         );
-        noc_router_node #(.NODE_X(gx), .NODE_Y(gy)) u_n(
-          .clk(sys_clk), .rst_n(sys_rst_n), .flit_in(ta[I][15:0]),
-          .flit_out(nx[I]), .route_id(ny[I])
+        wire [63:0] u_n_flit_out;
+        wire        u_n_valid_out;
+        wire        u_n_coproc_trig;
+        assign nx[I] = u_n_flit_out[15:0];
+        noc_router_node u_n(
+          .clk(sys_clk), .rst_n(sys_rst_n),
+          .router_x(gx[3:0]), .router_y(gy[3:0]),
+          .dest_x(4'd0), .dest_y(4'd0),
+          .flit_valid_in(tv[I]), .flit_data_in({32'h0, ta[I]}),
+          .flit_valid_out(u_n_valid_out), .route_port_out(ny[I]),
+          .flit_data_out(u_n_flit_out), .coproc_local_trig(u_n_coproc_trig)
         );
       end
     end
